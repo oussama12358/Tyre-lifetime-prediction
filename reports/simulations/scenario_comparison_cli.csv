@@ -1,0 +1,8 @@
+scenario,model,remaining_life_km,threshold_reached,extrapolated,final_tread_depth_mm,total_wear_mm,mean_wear_rate_mm_per_1000km,n_warnings
+Normal driving,hybrid_lightgbm,39385.0,True,False,1.582,6.418,0.1625,0
+Aggressive driving,hybrid_lightgbm,15122.0,True,False,1.548,6.452,0.4231,0
+High temperature (38 °C),hybrid_lightgbm,24918.0,True,False,1.58,6.42,0.2568,1
+Under-inflated (-25 %),hybrid_lightgbm,32032.0,True,False,1.558,6.442,0.1997,1
+Heavy load (+35 %),hybrid_lightgbm,30854.0,True,False,1.571,6.429,0.2074,0
+Compound: eco,hybrid_lightgbm,45811.0,True,False,1.575,6.425,0.1397,0
+Compound: sport,hybrid_lightgbm,32362.0,True,False,1.574,6.426,0.1977,0

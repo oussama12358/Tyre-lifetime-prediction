@@ -1,0 +1,19 @@
+variable,model,expectation,pass,violating_step_fraction,relative_range_pct
+ambient_temperature_c,hybrid_lightgbm,"hotter -> softer, faster wear",True,0.0,100.45399367383774
+ambient_temperature_c,lightgbm,"hotter -> softer, faster wear",True,0.0,102.95997532073335
+ambient_temperature_c,physics_calibrated,"hotter -> softer, faster wear",True,0.0,60.768843183151986
+inflation_pressure_kpa,hybrid_lightgbm,under-inflation increases wear (U-shape around the recommended pressure),True,0.14285714285714285,12.722810629605853
+inflation_pressure_kpa,lightgbm,under-inflation increases wear (U-shape around the recommended pressure),True,0.2857142857142857,13.05250265209672
+inflation_pressure_kpa,physics_calibrated,under-inflation increases wear (U-shape around the recommended pressure),True,0.14285714285714285,10.409593289071806
+normal_load_n,hybrid_lightgbm,higher load -> more wear,True,0.0,57.80871074496521
+normal_load_n,lightgbm,higher load -> more wear,True,0.0,75.61321080282988
+normal_load_n,physics_calibrated,higher load -> more wear,True,0.0,33.335546868200595
+road_roughness_index,hybrid_lightgbm,rougher road -> more abrasion,True,0.0,67.22416486538118
+road_roughness_index,lightgbm,rougher road -> more abrasion,True,0.0,83.17367412501386
+road_roughness_index,physics_calibrated,rougher road -> more abrasion,True,0.0,32.20273085077934
+slip_ratio,hybrid_lightgbm,more slip -> more sliding -> more wear,True,0.0,656.9881034650729
+slip_ratio,lightgbm,more slip -> more sliding -> more wear,True,0.0,691.4880925925413
+slip_ratio,physics_calibrated,more slip -> more sliding -> more wear,True,0.0,382.6407355295778
+speed_kmh,hybrid_lightgbm,higher speed -> more wear,True,0.0,169.587524158707
+speed_kmh,lightgbm,higher speed -> more wear,True,0.0,153.9588055688954
+speed_kmh,physics_calibrated,higher speed -> more wear,True,0.0,107.78516540695749

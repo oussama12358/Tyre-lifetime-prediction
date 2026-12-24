@@ -1,0 +1,121 @@
+{
+  "created_utc": "2026-12-18T21:32:34.679011+00:00",
+  "mode": "full",
+  "seed": 42,
+  "python": "3.10.11",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0"
+  },
+  "n_rows": 50000,
+  "split": {
+    "group_column": "vehicle_id",
+    "train": 34432,
+    "val": 7815,
+    "test": 7753,
+    "train_tyres": 336,
+    "val_tyres": 72,
+    "test_tyres": 71
+  },
+  "models": [
+    "physics_raw",
+    "physics_calibrated",
+    "dummy",
+    "linear_regression",
+    "random_forest",
+    "xgboost",
+    "lightgbm",
+    "hybrid_lightgbm",
+    "hybrid_xgboost"
+  ],
+  "primary_hybrid": "hybrid_lightgbm",
+  "fit_seconds": {
+    "physics_raw": 0.0,
+    "physics_calibrated": 0.01,
+    "dummy": 0.13,
+    "linear_regression": 0.16,
+    "random_forest": 15.23,
+    "xgboost": 1.65,
+    "lightgbm": 0.98,
+    "hybrid_lightgbm": 0.49,
+    "hybrid_xgboost": 0.77
+  },
+  "params_used": {
+    "physics_raw": {},
+    "physics_calibrated": {},
+    "dummy": {},
+    "linear_regression": {},
+    "random_forest": {
+      "n_estimators": 144,
+      "max_depth": 15,
+      "min_samples_leaf": 2,
+      "max_features": 0.978936896513396
+    },
+    "xgboost": {
+      "n_estimators": 390,
+      "learning_rate": 0.02059077695473873,
+      "max_depth": 6,
+      "subsample": 0.6352634205665973,
+      "colsample_bytree": 0.677367467477343,
+      "min_child_weight": 20,
+      "reg_lambda": 0.9360476397993324
+    },
+    "lightgbm": {
+      "n_estimators": 514,
+      "learning_rate": 0.040331443383617174,
+      "num_leaves": 26,
+      "subsample": 0.7760609974958406,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.5610191174223894,
+      "min_child_samples": 72,
+      "reg_lambda": 0.978033701665941
+    },
+    "hybrid_lightgbm": {
+      "n_estimators": 402,
+      "learning_rate": 0.03523332486430009,
+      "num_leaves": 18,
+      "subsample": 0.703027062584827,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8026649149316619,
+      "min_child_samples": 42,
+      "reg_lambda": 0.44784356934979164
+    },
+    "hybrid_xgboost": {
+      "n_estimators": 310,
+      "learning_rate": 0.03819130560209075,
+      "max_depth": 6,
+      "subsample": 0.6563696899899051,
+      "colsample_bytree": 0.9010984903770198,
+      "min_child_weight": 2,
+      "reg_lambda": 9.413993046829944
+    }
+  },
+  "physics_calibration_scale": {
+    "physics_raw": 1.0,
+    "physics_calibrated": 1.1108049421043595,
+    "dummy": 1.0,
+    "linear_regression": 1.0,
+    "random_forest": 1.0,
+    "xgboost": 1.0,
+    "lightgbm": 1.0,
+    "hybrid_lightgbm": 1.1108049421043595,
+    "hybrid_xgboost": 1.1108049421043595
+  },
+  "uncertainty": {
+    "residual_interval": {
+      "alpha": 0.1,
+      "test_coverage": 0.8853347091448471,
+      "mean_width_mm": 0.03326820530894506
+    },
+    "bootstrap_ensemble": {
+      "n_models": 10,
+      "test_coverage_of_observed": 0.27073390945440473,
+      "note": "epistemic spread only; narrower than observation noise by design"
+    }
+  },
+  "total_seconds": 27.0,
+  "disclaimer": "Independent prototype trained on SIMULATED data. Not Michelin software or data."
+}

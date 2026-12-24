@@ -1,0 +1,60 @@
+# =============================================================================
+# Effective physical parameters of the simplified Archard-type wear model.
+#
+# IMPORTANT: every value is ASSUMED or a CALIBRATED DEMONSTRATION VALUE chosen so
+# that simulated tyre lives are of a plausible order of magnitude. None of them is
+# an experimentally validated material constant, and none comes from Michelin.
+#
+# Core law (SI units):   V = k * F * s / H        [m^3]      (Archard)
+#                        A = A_ref (F/F_ref)^g (p_ref/p)^d     [m^2]  (assumed patch law)
+#                        dh = V / A               [m]
+# =============================================================================
+reference:
+  load_n: 4000.0                  # N      assumed reference wheel load
+  pressure_kpa: 230.0             # kPa    assumed reference inflation pressure
+  contact_area_m2: 0.0150         # m^2    assumed reference contact patch area
+  speed_kmh: 100.0
+
+contact_patch:
+  load_exponent: 0.70             # -  assumed: patch area grows sub-linearly with load
+  pressure_exponent: 0.50         # -  assumed: patch area shrinks with inflation pressure
+  min_area_m2: 0.004
+  max_area_m2: 0.060
+
+wear:
+  base_wear_coefficient: 9.0e-8   # -  effective dimensionless Archard coefficient (calibrated demo value)
+  micro_slip: 0.005               # -  slip floor (rolling micro-slip) added to the measured slip ratio
+
+temperature:
+  reference_c: 50.0
+  linear_coeff_per_c: 0.012       # 1/degC  linear temperature sensitivity (assumed)
+  factor_bounds: [0.5, 3.0]
+
+speed:
+  coeff: 0.25                     # -  speed factor = 1 + coeff * (v / v_ref)^exponent
+  exponent: 2.0
+
+road:
+  roughness_coeff: 0.40           # -  roughness factor = 1 + coeff * roughness_index
+
+pressure:
+  underinflation_coeff: 1.0       # -  factor = 1 + coeff * max(0, (p_rec - p)/p_rec)  (shoulder-wear penalty)
+
+compounds:                        # effective hardness (Pa) - assumed, NOT measured material data
+  eco:      {hardness_pa: 5.8e+6}
+  standard: {hardness_pa: 5.0e+6}
+  sport:    {hardness_pa: 4.2e+6}
+
+defaults:                         # used when an OPTIONAL input is missing (robustness)
+  road_roughness_index: 0.35
+  recommended_pressure_kpa: 230.0
+  humidity_percent: 50.0
+  camber_angle_deg: 0.0
+
+thermal:                          # simplified tyre temperature estimator (assumed coefficients)
+  base_offset_c: 8.0
+  speed_coeff_c_per_kmh: 0.30
+  load_coeff_c_per_n: 0.002
+  load_reference_n: 4000.0
+  underinflation_coeff_c_per_kpa: 0.10
+  slip_coeff_c: 150.0

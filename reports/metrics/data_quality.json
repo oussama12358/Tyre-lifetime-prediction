@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "errors": [],
+  "warnings": [],
+  "n_rows": 600,
+  "n_columns": 27,
+  "n_tyres": 6,
+  "n_vehicles": 3,
+  "missing_fraction": {},
+  "n_duplicate_rows": 0,
+  "n_duplicate_keys": 0,
+  "range_violations": {},
+  "monotonicity_violations": 0,
+  "iqr_outliers_per_column": {
+    "observed_wear_increment_mm": 8
+  },
+  "categorical_levels": {
+    "tyre_type": [
+      "summer",
+      "winter"
+    ],
+    "tyre_compound": [
+      "eco",
+      "standard"
+    ]
+  }
+}

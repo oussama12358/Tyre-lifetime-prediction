@@ -1,0 +1,17 @@
+services:
+  tyre-lifetime:
+    build: .
+    ports: ["8501:8501"]
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+      - ./data:/app/data
+  # one-off pipeline:  docker compose run --rm pipeline
+  pipeline:
+    build: .
+    profiles: ["pipeline"]
+    command: sh -c "python scripts/generate_data.py && python scripts/train.py && python scripts/evaluate.py"
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+      - ./data:/app/data

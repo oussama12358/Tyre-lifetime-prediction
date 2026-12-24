@@ -1,0 +1,20 @@
+# Column mapping for an OPTIONAL external tyre-wear dataset (e.g. a simulated
+# tyre-degradation dataset downloaded manually from Kaggle).
+# The project never downloads data and never needs credentials.
+# Map  <project column>: <column name in YOUR file>.
+# Only map columns that are PHYSICALLY EQUIVALENT (same quantity, convertible unit).
+source_file: data/raw/external_tyre_wear.csv   # put your own file here
+group_column: tyre_id
+required:                                      # these must be mapped, else ingestion fails with a clear error
+  tyre_id: tyre_id
+  cumulative_mileage_km: mileage_km
+  normal_load_n: load_n
+  inflation_pressure_kpa: pressure_kpa
+  speed_kmh: speed_kmh
+  observed_wear_increment_mm: wear_mm
+optional:
+  ambient_temperature_c: ambient_temp_c
+  tyre_temperature_c: tyre_temp_c
+unit_conversions:                              # multiplicative factors applied to the SOURCE column
+  # normal_load_n: 9.81        # e.g. if the source stores kilograms-force
+  # inflation_pressure_kpa: 100  # e.g. if the source stores bar

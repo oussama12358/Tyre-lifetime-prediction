@@ -1,0 +1,131 @@
+{
+  "clean": {
+    "physics_calibrated": {
+      "mae_mm": 0.013314118782355543,
+      "rmse_mm": 0.02467468244498931,
+      "r2": 0.7665517316606129,
+      "medae_mm": 0.008927475953736715,
+      "mape_pct": 25.82120537487253,
+      "bias_mm": 0.0006954018644418831
+    },
+    "lightgbm": {
+      "mae_mm": 0.008136640365426953,
+      "rmse_mm": 0.014052556571420526,
+      "r2": 0.9242821633576724,
+      "medae_mm": 0.005168422716821795,
+      "mape_pct": 14.738887683417056,
+      "bias_mm": 0.0009996842328451594
+    },
+    "hybrid_lightgbm": {
+      "mae_mm": 0.007839727977462272,
+      "rmse_mm": 0.013086960211233335,
+      "r2": 0.9343302933137689,
+      "medae_mm": 0.005036066145787398,
+      "mape_pct": 14.177777754981182,
+      "bias_mm": 0.0006382132932973387
+    }
+  },
+  "noisy_inputs (load/pressure/speed 5%, slip 10%, tyre temp +-3C)": {
+    "physics_calibrated": {
+      "mae_mm": 0.014151448575668557,
+      "rmse_mm": 0.025279732146945438,
+      "r2": 0.754962558879456,
+      "medae_mm": 0.009652571988256073,
+      "mape_pct": 27.56505443033036,
+      "bias_mm": 0.0012916987163285709
+    },
+    "lightgbm": {
+      "mae_mm": 0.010397227741671079,
+      "rmse_mm": 0.017801662439010477,
+      "r2": 0.878490947156601,
+      "medae_mm": 0.006291519785371895,
+      "mape_pct": 18.329565263741525,
+      "bias_mm": 0.001809297652820919
+    },
+    "hybrid_lightgbm": {
+      "mae_mm": 0.010106215318267282,
+      "rmse_mm": 0.017193043164406976,
+      "r2": 0.8866574394937208,
+      "medae_mm": 0.006134955540383263,
+      "mape_pct": 17.831233128988107,
+      "bias_mm": 0.001623843146347974
+    }
+  },
+  "missing_optional_features (humidity, camber, roughness, recommended pressure)": {
+    "physics_calibrated": {
+      "mae_mm": 0.01444515617073737,
+      "rmse_mm": 0.026174057655156988,
+      "r2": 0.7373184187409638,
+      "medae_mm": 0.009771232863270043,
+      "mape_pct": 28.111068384830723,
+      "bias_mm": 0.0006988690730364861
+    },
+    "lightgbm": {
+      "mae_mm": 0.009883228693615862,
+      "rmse_mm": 0.017686212537018266,
+      "r2": 0.880061892500928,
+      "medae_mm": 0.0060373198218207705,
+      "mape_pct": 16.79955670948368,
+      "bias_mm": -0.0017674170859099797
+    },
+    "hybrid_lightgbm": {
+      "mae_mm": 0.009683334065043417,
+      "rmse_mm": 0.017154924702139876,
+      "r2": 0.8871594628616247,
+      "medae_mm": 0.005914042434923196,
+      "mape_pct": 16.634802792546058,
+      "bias_mm": -0.0013639522213515303
+    }
+  },
+  "extreme_but_valid_subset (top-5% slip or load)": {
+    "physics_calibrated": {
+      "mae_mm": 0.03167084858436192,
+      "rmse_mm": 0.05902267270050994,
+      "r2": 0.6193243946792045,
+      "medae_mm": 0.015369473949998259,
+      "mape_pct": 23.62497934722752,
+      "bias_mm": -0.02205540595517021
+    },
+    "lightgbm": {
+      "mae_mm": 0.017814140964368782,
+      "rmse_mm": 0.03127685652651458,
+      "r2": 0.8931034965963025,
+      "medae_mm": 0.010917346447811782,
+      "mape_pct": 15.937214809036945,
+      "bias_mm": -0.0007425027198226564
+    },
+    "hybrid_lightgbm": {
+      "mae_mm": 0.016749880269231677,
+      "rmse_mm": 0.027545521026049864,
+      "r2": 0.91708763812431,
+      "medae_mm": 0.009839096453016893,
+      "mape_pct": 14.929494826870885,
+      "bias_mm": -0.0009575684259756892
+    }
+  },
+  "out_of_distribution": {
+    "domain_warnings": [
+      "normal_load_n: 5546/7753 value(s) outside the training domain [2890, 5931] (e.g. 1.099e+04) - extrapolation, results unreliable.",
+      "inflation_pressure_kpa: 7753/7753 value(s) outside the training domain [195.2, 276.1] (e.g. 104.9) - extrapolation, results unreliable.",
+      "speed_kmh: 2884/7753 value(s) outside the training domain [34.08, 138.4] (e.g. 274.4) - extrapolation, results unreliable.",
+      "ambient_temperature_c: 39/7753 value(s) outside the training domain [-3.993, 35.53] (e.g. 40.13) - extrapolation, results unreliable.",
+      "tyre_temperature_c: 35/7753 value(s) outside the training domain [24.13, 78.08] (e.g. 16.88) - extrapolation, results unreliable.",
+      "slip_ratio: 62/7753 value(s) outside the training domain [0.007481, 0.05081] (e.g. 0.08654) - extrapolation, results unreliable.",
+      "road_roughness_index: 8/7753 value(s) outside the training domain [0, 0.8051] (e.g. 0.8568) - extrapolation, results unreliable.",
+      "camber_angle_deg: 155/7753 value(s) outside the training domain [-2.558, 0.6012] (e.g. 0.6992) - extrapolation, results unreliable.",
+      "humidity_percent: 35/7753 value(s) outside the training domain [20.22, 99.86] (e.g. 15) - extrapolation, results unreliable."
+    ],
+    "flagged_row_fraction": 1.0,
+    "predictions_finite_nonnegative": {
+      "physics_calibrated": true,
+      "lightgbm": true,
+      "hybrid_lightgbm": true
+    },
+    "mean_pred_rate_mm_per_1000km": {
+      "physics_calibrated": 0.2813308111724606,
+      "lightgbm": 0.34640251770456604,
+      "hybrid_lightgbm": 0.37264536235409496
+    },
+    "mean_clean_rate_mm_per_1000km": 0.17024761059902352
+  }
+}

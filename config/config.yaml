@@ -1,0 +1,135 @@
+# =============================================================================
+# Main project configuration.
+# Every value below is a configurable ENGINEERING CHOICE, not a Michelin value.
+# `mode` selects an override block from `modes:` (fast = quick dev run).
+# =============================================================================
+project:
+  name: "Tyre Lifetime Prediction (independent prototype)"
+  seed: 42
+  mode: full            # full | fast   (override with --mode or TYRELIFE_MODE)
+
+paths:
+  processed_dir: data/processed
+  synthetic_dir: data/synthetic
+  metadata_dir: data/metadata
+  artifacts_dir: artifacts
+  reports_dir: reports
+  synthetic_file: data/synthetic/tyre_wear_synthetic.csv.gz
+  external_mapping: config/external_mapping.example.yaml
+
+data:
+  n_records: 50000                  # minimum number of rows generated (exact)
+  expected_records_per_tyre: 90     # only used to size the first tyre batch
+  max_records_per_tyre: 260         # recorded steps per tyre (trajectory is simulated to threshold regardless)
+  max_simulated_steps: 900
+  step_km: [200.0, 500.0]           # distance covered between two records
+  initial_tread_depth_mm: [7.5, 8.5]
+  annual_km: 15000.0                # used for seasonal temperature cycle
+  measurement_noise:                # noise on RECORDED inputs (truth uses clean values)
+    load_rel: 0.015
+    pressure_kpa: 1.5
+    speed_rel: 0.01
+    ambient_c: 0.3
+    tyre_temp_c: 0.5
+    slip_rel: 0.05
+    tread_gauge_mm: 0.05            # gauge noise on current_tread_depth_mm
+  wear_observation_noise:           # noise on the observed wear target
+    multiplicative_sigma: 0.08
+    additive_mm: 0.002
+  latent_tyre_sigma: 0.10           # unobservable tyre-to-tyre variability (irreducible for unseen tyres)
+
+validation:
+  # physical plausibility ranges (hard errors if violated beyond tolerance)
+  ranges:
+    initial_tread_depth_mm: [3.0, 12.0]
+    current_tread_depth_mm: [-0.5, 12.5]
+    normal_load_n: [1000, 9000]
+    inflation_pressure_kpa: [100, 400]
+    speed_kmh: [0, 220]
+    ambient_temperature_c: [-40, 60]
+    tyre_temperature_c: [-40, 130]
+    humidity_percent: [0, 100]
+    slip_ratio: [0.0, 0.3]
+    road_roughness_index: [0.0, 1.0]
+    camber_angle_deg: [-8, 8]
+    distance_increment_km: [0.0, 2000]
+    observed_wear_increment_mm: [0.0, 2.0]
+  max_missing_fraction: 0.05
+  outlier_iqr_factor: 3.0
+
+splits:
+  group_column: vehicle_id          # a vehicle owns its tyres => tyre_id AND vehicle_id never shared across splits
+  test_size: 0.15
+  val_size: 0.15
+  temporal:
+    train_fraction: 0.70
+    val_fraction: 0.15
+
+features:
+  target: observed_wear_increment_mm
+  categorical: [tyre_type, tyre_compound]
+  numeric_inputs:                   # raw columns available at prediction time
+    - distance_increment_km
+    - cumulative_mileage_km         # mileage at START of the step
+    - initial_tread_depth_mm
+    - current_tread_depth_mm        # gauge reading at START of the step
+    - normal_load_n
+    - inflation_pressure_kpa
+    - recommended_pressure_kpa
+    - speed_kmh
+    - ambient_temperature_c
+    - tyre_temperature_c
+    - humidity_percent
+    - slip_ratio
+    - road_roughness_index
+    - camber_angle_deg
+  # columns that must NEVER be used as features (target-derived / future information)
+  forbidden: [observed_wear_increment_mm, ground_truth_wear_increment_mm, cumulative_wear_mm,
+              remaining_tread_depth_mm, remaining_life_km]
+
+models:
+  random_forest: {n_estimators: 150, max_depth: 14, min_samples_leaf: 5, max_features: 0.5}
+  xgboost: {n_estimators: 400, learning_rate: 0.05, max_depth: 6, subsample: 0.8, colsample_bytree: 0.8, min_child_weight: 5, reg_lambda: 1.0}
+  lightgbm: {n_estimators: 400, learning_rate: 0.05, num_leaves: 31, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8, min_child_samples: 40, reg_lambda: 1.0}
+  hybrid_residual_models: [lightgbm, xgboost]   # one hybrid per residual learner; best on VALIDATION is flagged "primary"
+  use_tuned_params: true            # use artifacts/optuna/best_params.json when present
+
+cross_validation:
+  n_splits: 5
+  rf_n_estimators: 60               # lighter RF inside CV to keep runtime reasonable
+
+optimization:
+  metric: rmse                      # validation RMSE in mm (train/validation only; test set never touched)
+  n_trials: {random_forest: 6, xgboost: 20, lightgbm: 20, hybrid: 20}
+  timeout_s_per_model: 240
+
+uncertainty:
+  n_bootstrap: 10                   # tyre-level bootstrap ensemble size
+  interval_alpha: 0.10              # 90 % empirical interval (NOT a guaranteed confidence bound)
+  ood_quantiles: [0.005, 0.995]
+
+simulation:
+  replacement_threshold_mm: 1.6     # configurable; NOT universally valid for all regions/regulations/tyre types
+  default_step_km: 250.0
+  max_life_km: 200000.0
+  driving_styles:                   # mapping style -> (slip_ratio, speed multiplier)
+    eco: {slip_ratio: 0.012, speed_factor: 0.90}
+    normal: {slip_ratio: 0.022, speed_factor: 1.00}
+    aggressive: {slip_ratio: 0.042, speed_factor: 1.15}
+  road_conditions:                  # mapping road condition -> roughness index
+    smooth: 0.15
+    average: 0.35
+    rough: 0.70
+
+modes:
+  fast:
+    data: {n_records: 12000}
+    models:
+      random_forest: {n_estimators: 60, max_depth: 12}
+      xgboost: {n_estimators: 150, learning_rate: 0.1}
+      lightgbm: {n_estimators: 150, learning_rate: 0.1}
+    cross_validation: {n_splits: 3, rf_n_estimators: 30}
+    optimization:
+      n_trials: {random_forest: 2, xgboost: 5, lightgbm: 5, hybrid: 5}
+      timeout_s_per_model: 90
+    uncertainty: {n_bootstrap: 5}
